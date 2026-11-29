@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversions.com</title>
+    <link rel="icon" type="image/png" href="Conversions_logo.png">
+
+<style>
+    body {
+        background-color: #012f44;
+        background-image: linear-gradient(135deg, #a5b5c5 0%, #4b4f6a 52%, #6b3de0 100%);
+        font-family: Arial, sans-serif;
+        text-align: left;
+        padding-bottom: 60px;
+    }
+    
+    h1{
+        color: #2b5b8a;
+        font-size: 50px;
+        text-shadow: 2px 2px 2px #4c5096, 4px 4px 4px #5a2e2e, 6px 6px 6px #170909;
+    }
+
+    input {
+        padding: 10px;
+        margin: 10px;
+        border-radius: 360px;
+        border: 5px solid #211041;
+    }
+
+    button {
+        padding: 10px 20px;
+        margin: 10px;
+        border-radius: 360px;
+        border: none;
+        background-color: #3f158f;
+        color: #ffffff;
+        cursor: pointer;
+        box-shadow:
+        inset 0 1px 0 rgba(58, 58, 191, 0.7),
+        inset 0 -12px 20px rgba(38, 46, 203, 0.653),
+        0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+
+        button:hover {
+        box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.3),
+        0 14px 28px rgba(40, 50, 70, 0.18),
+        0 4px 10px rgba(40, 50, 70, 0.1);
+        background-color: rgba(72, 138, 204, 0.55);
+        transform: translateY(-4px);
+    }
+
+    div {
+        margin: 20px 0;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        border-radius: 14px;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+        box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.15),
+        0 8px 20px rgba(40, 50, 70, 0.14),
+        0 2px 6px rgba(40, 50, 70, 0.08);
+        transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    div:hover {
+        box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.3),
+        0 14px 28px rgba(40, 50, 70, 0.18),
+        0 4px 10px rgba(40, 50, 70, 0.1);
+        transform: translateY(-4px);
+
+    }
+    
+
+
+    h2 {
+        color: #070303;
+        font-size: 35px;
+        text-shadow: 1px 1px #000000;
+        text-decoration: underline;
+        
+    }
+
+    ul {
+        list-style-type: none;
+        padding: 0;
+        width: 100%;
+        box-sizing: border-box;
+        overflow: hidden;
+        border-radius: 360px;
+        background: rgba(255, 255, 255, 0.1);
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+        box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.15),
+        0 8px 20px rgba(40, 50, 70, 0.14),
+        0 2px 6px rgba(40, 50, 70, 0.08);
+        transition: box-shadow 0.25s ease, transform 0.25s ease;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        z-index: 1000;
+       }
+    
+       ul li {
+        float: left;
+        border-radius: 360px;
+    }
+
+    ul li.nav-logo {
+        float: right;
+        padding: 5px 12px;
+    }
+
+    ul li.nav-logo img {
+        display: block;
+        width: 36px;
+        height: 36px;
+        object-fit: contain;
+    }
+
+    ul li a {
+        text-decoration: none;
+        color: #211010;
+        display: block;
+        text-align: center;
+        padding: 14px 16px;
+        border-radius: 360px;
+        box-shadow:
+        inset 0 1px 0 rgba(170, 170, 170, 0.2),
+        inset 0 -12px 20px rgba(238, 238, 238, 0.18),
+        0 8px 16px rgba(0, 0, 0, 0.04);
+        transition: color 0.6s ease, transform 0.6s ease, background-color 0.6s ease;
+    }
+
+    ul li a:hover {
+        background-color: rgba(72, 138, 204, 0.35);
+        color: #ffffff;
+        transform: scale(1.08);
+    }
+
+    ul li a[aria-current="page"] {
+        background-color: rgba(72, 138, 204, 0.68);
+        color: #ffffff;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), 0 4px 10px rgba(40, 50, 70, 0.15);
+    }
+
+    h3 {
+        color: #070303;
+        font-size: 25px;
+        text-shadow: 1px 1px #000000;
+    }
+</style>
+
+<script>
+    function Convert1() {
+    const x = parseFloat(document.getElementById("inputNumber").value);
+    const y = x * 2.54;
+    document.getElementById("result").innerHTML = y + " Centimeters";
+    }
+
+    function Convert2() {
+        const x = parseFloat(document.getElementById("inputNumber2").value);
+        const y = x / 36;
+        document.getElementById("result2").innerHTML = y + " Yards";
+    }
+
+    function Convert3() {
+        const x = parseFloat(document.getElementById("inputNumber3").value);
+        const y = x / 12;
+        document.getElementById("result3").innerHTML = y + " Feet";
+    }
+
+    function Convert4() {
+        const x = parseFloat(document.getElementById("inputNumber4").value);
+        const y = x * 12;
+        document.getElementById("result4").innerHTML = y + " Inches";
+    }
+</script>
+
+
+<body>
+
+<h1>Conversions.com</h1>
+
+<ul>
+    <li><a href="Conversions.html">Home</a></li>
+    <li><a href="Special.html">Special Conversions</a></li>
+    <li><a href="About.html" aria-current="page">About</a></li>
+    <li><a id="accountNavLink" href="Accounts.html">Account</a></li>
+    <li class="nav-logo"><img src="Codeck_Favicon.png" alt="Conversions.com logo"></li>
+</ul>
+
+
+<form> 
+
+<h2>About Us</h2>
+<div>
+    <h3>Conversions.com is an online conversion tool that provides easy and accurate conversions between various units of measurement.</h3>
+    <h3>For school, or for personal use. We offer amazing functionality! The open source project is available on GitHub.</h3>
+</div>
+
+<div>
+    <h3>The whole idea behind Conversions.com is to make unit conversions simple and accessible to everyone.</h3>
+    <h3>Whether you are a student, a professional, or just someone who needs to convert units from time to time, Conversions.com is here to help.</h3>
+</div>
+
+<div>
+    <H2>Instructions for use</H2>
+    <h3>To use Conversions.com, simply select the type of conversion you want to perform from the menu, enter the value you want to convert, and click the "Convert" button. The result will be displayed instantly.</h3>
+    <h3>This makes the whole process quick and easy so anyone can use it!</h3>
+</div>
+
+<p>Copyright © 2026 Cody Kniedler. All rights reserved.</p>
+
+<script src="account-nav.js"></script>
+
+</body>
+</html>

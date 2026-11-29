@@ -1,0 +1,23 @@
+[
+  {
+    "firstName": "Cody",
+    "email": "codekingonly1@gmail.com",
+    "passwordSalt": "DaA6ufw99sQjIqpCUDZDQQ==",
+    "passwordHash": "E8hoU23KvaWX20ABY1DEees1Bz4yJ8M6XkQJLD/zmHBRwXZsWR4mJevRcO8fDtqVKDyBKxl2thZyZRIT99M5mA==",
+    "favorites": [
+      "inches-to-centimeters",
+      "meters-to-feet"
+    ]
+  },
+  {
+    "firstName": "Cody's Mom",
+    "email": "allison.kniedler@gmail.com",
+    "passwordSalt": "XHRhlV3L6btvYZY5gxVGJQ==",
+    "passwordHash": "c+a3QAjXsjq1773SWBjj9nXe0Upzoi+84gdOhFQO/GxXa0GZl2ZkbxqPvUyndEUE+6Ti43ZHgtsL2hgVlFABWA==",
+    "favorites": [
+      "meters-to-feet",
+      "inches-to-meters",
+      "yards-to-centimeters"
+    ]
+  }
+]

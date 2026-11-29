@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversions.com</title>
+    <link rel="icon" type="image/png" href="Codeck_Favicon.png">
+
+<style>
+    body {
+        background-color: #c7c4c4;
+        background-image: linear-gradient(135deg, #dce5ee 0%, #c7c4c4 52%, #d8d2e7 100%);
+        font-family: Arial, sans-serif;
+        text-align: left;
+        padding-bottom: 60px;
+    }
+    
+    h1{
+        color: #2b5b8a;
+        font-size: 50px;
+        text-shadow: 2px 2px 2px #4c5096, 4px 4px 4px #5a2e2e, 6px 6px 6px #170909;
+    }
+
+    input {
+        padding: 10px;
+        margin: 10px;
+        border-radius: 360px;
+        border: 5px solid #211041;
+    }
+
+    button {
+        padding: 10px 20px;
+        margin: 10px;
+        border-radius: 360px;
+        border: none;
+        background-color: #3f158f;
+        color: #ffffff;
+        cursor: pointer;
+        box-shadow:
+        inset 0 1px 0 rgba(58, 58, 191, 0.7),
+        inset 0 -12px 20px rgba(38, 46, 203, 0.653),
+        0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    div {
+        margin: 20px 0;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        border-radius: 14px;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+        box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.15),
+        0 8px 20px rgba(40, 50, 70, 0.14),
+        0 2px 6px rgba(40, 50, 70, 0.08);
+        transition: box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    div:hover {
+        box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.3),
+        0 14px 28px rgba(40, 50, 70, 0.18),
+        0 4px 10px rgba(40, 50, 70, 0.1);
+        transform: translateY(-4px);
+    }
+    
+
+
+    h2 {
+        color: #070303;
+        font-size: 35px;
+        text-shadow: 1px 1px #000000;
+        text-decoration: underline;
+        
+    }
+
+    ul {
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+        box-sizing: border-box;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.72);
+        border-radius: 360px;    
+        background: rgba(255, 255, 255, 0.1);
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
+        box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.15),
+        0 8px 20px rgba(40, 50, 70, 0.14),
+        0 2px 6px rgba(40, 50, 70, 0.08);
+        transition: box-shadow 0.25s ease, transform 0.25s ease;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        z-index: 1000;
+       }
+    
+       ul li {
+        float: left;
+        border-radius: 360px;
+    }
+
+    ul li.nav-logo {
+        float: right;
+        padding: 5px 12px;
+    }
+
+    ul li.nav-logo img {
+        display: block;
+        width: 36px;
+        height: 36px;
+        object-fit: contain;
+    }
+
+    ul li a {
+        text-decoration: none;
+        color: #211010;
+        display: block;
+        text-align: center;
+        padding: 14px 16px;
+        border-radius: 360px;
+        box-shadow:
+        inset 0 1px 0 rgba(170, 170, 170, 0.2),
+        inset 0 -12px 20px rgba(238, 238, 238, 0.18),
+        0 8px 16px rgba(0, 0, 0, 0.04);
+        transition: color 0.6s ease, transform 0.6s ease, background-color 0.6s ease;
+    }
+
+    ul li a:hover {
+        background-color: rgba(72, 138, 204, 0.35);
+        color: #ffffff;
+        transform: scale(1.08);
+    }
+
+    ul li a[aria-current="page"] {
+        background-color: rgba(72, 138, 204, 0.68);
+        color: #ffffff;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), 0 4px 10px rgba(40, 50, 70, 0.15);
+    }
+
+    .account-page {
+        max-width: 600px;
+        margin: 48px auto 32px;
+        padding: 0 14px;
+    }
+
+    .account-panel {
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .account-header p {
+        margin: 0 0 8px;
+        color: #274c70;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .account-header h2 {
+        margin: 0;
+        color: #15263a;
+        font-size: 32px;
+        text-shadow: none;
+        text-decoration: none;
+    }
+
+    .auth-tabs {
+        display: flex;
+        gap: 8px;
+        margin: 24px 0;
+        border-bottom: 1px solid rgba(30, 45, 67, 0.2);
+    }
+
+    .auth-tab {
+        flex: 1;
+        margin: 0;
+        padding: 12px 10px;
+        border: 0;
+        border-radius: 8px 8px 0 0;
+        background: transparent;
+        box-shadow: none;
+        color: #26394d;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .auth-tab[aria-selected="true"] {
+        background: rgba(72, 138, 204, 0.18);
+        box-shadow: inset 0 -3px #3159a8;
+        color: #173a68;
+    }
+
+    .auth-form {
+        display: grid;
+        gap: 18px;
+    }
+
+    .auth-field {
+        display: grid;
+        gap: 7px;
+        color: #1d2c3d;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .auth-field input {
+        box-sizing: border-box;
+        width: 100%;
+        margin: 0;
+        padding: 12px 14px;
+        border: 1px solid rgba(31, 46, 71, 0.3);
+        border-radius: 9px;
+        background: rgba(255, 255, 255, 0.62);
+        color: #162538;
+        font: inherit;
+    }
+
+    .auth-field input:focus-visible {
+        outline: 3px solid rgba(49, 89, 168, 0.35);
+        outline-offset: 2px;
+    }
+
+    .auth-submit {
+        width: 100%;
+        margin: 4px 0 0;
+        padding: 13px 18px;
+        border-radius: 9px;
+        background: #3159a8;
+        box-shadow: 0 6px 14px rgba(31, 56, 103, 0.22);
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .auth-submit:hover {
+        background: #274b93;
+    }
+
+    .auth-form[hidden],
+    #accountControls[hidden],
+    #accountTools[hidden],
+    .account-session[hidden],
+    .auth-message[hidden] {
+        display: none;
+    }
+
+    .account-session h3 {
+        margin: 0 0 8px;
+        color: #15263a;
+        font-size: 20px;
+    }
+
+    .account-session p {
+        color: #26394d;
+        overflow-wrap: anywhere;
+    }
+
+    .account-tools {
+        display: grid;
+        gap: 30px;
+        margin-top: 30px;
+    }
+
+    .account-tools h3 {
+        margin: 0 0 14px;
+        color: #15263a;
+        font-size: 19px;
+    }
+
+    .settings-form {
+        display: grid;
+        gap: 14px;
+    }
+
+    .favorites-form {
+        display: flex;
+        align-items: end;
+        gap: 12px;
+    }
+
+    .favorites-form .auth-field {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .favorites-form select {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        border: 1px solid rgba(31, 46, 71, 0.3);
+        border-radius: 9px;
+        background: rgba(255, 255, 255, 0.62);
+        color: #162538;
+        font: inherit;
+    }
+
+    .favorites-form .auth-submit {
+        width: auto;
+        white-space: nowrap;
+    }
+
+    .favorite-list {
+        display: grid;
+        gap: 8px;
+        margin: 16px 0 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .favorite-list li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 9px 0;
+        border-bottom: 1px solid rgba(30, 45, 67, 0.16);
+        color: #1d2c3d;
+    }
+
+    .favorite-remove {
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 7px 10px;
+        border-radius: 7px;
+        background: rgba(72, 83, 106, 0.78);
+        box-shadow: none;
+        font-size: 13px;
+    }
+
+    .favorite-empty {
+        color: #435367 !important;
+        font-size: 14px;
+    }
+
+    .auth-message {
+        margin: 18px 0 0;
+        padding: 11px 13px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.46);
+        color: #1d2c3d;
+        font-size: 14px;
+    }
+
+    .auth-message[data-type="error"] {
+        background: rgba(160, 38, 48, 0.12);
+        color: #7d1f2b;
+    }
+
+    .auth-message[data-type="success"] {
+        background: rgba(30, 110, 75, 0.12);
+        color: #175c40;
+    }
+
+    @media (max-width: 520px) {
+        .account-page {
+            margin-top: 28px;
+            padding: 0 8px;
+        }
+
+        .account-panel {
+            padding: 0;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const controls = document.getElementById("accountControls");
+        const signInForm = document.getElementById("signInForm");
+        const createForm = document.getElementById("createForm");
+        const signInTab = document.getElementById("signInTab");
+        const createTab = document.getElementById("createTab");
+        const sessionView = document.getElementById("accountSession");
+        const sessionEmail = document.getElementById("sessionEmail");
+        const sessionName = document.getElementById("sessionName");
+        const accountNavLink = document.getElementById("accountNavLink");
+        const accountTools = document.getElementById("accountTools");
+        const message = document.getElementById("authMessage");
+
+        function setMessage(text, type = "error") {
+            message.textContent = text;
+            message.dataset.type = type;
+            message.hidden = false;
+        }
+
+        function clearMessage() {
+            message.textContent = "";
+            message.hidden = true;
+        }
+
+        function showSignedIn(account) {
+            controls.hidden = true;
+            sessionView.hidden = false;
+            accountTools.hidden = false;
+            sessionName.textContent = `Welcome, ${account.firstName}.`;
+            sessionEmail.textContent = account.email;
+            accountNavLink.textContent = account.firstName;
+        }
+
+        function showSignedOut() {
+            controls.hidden = false;
+            sessionView.hidden = true;
+            accountTools.hidden = true;
+            accountNavLink.textContent = "Account";
+            signInForm.reset();
+            createForm.reset();
+            document.getElementById("emailForm").reset();
+            document.getElementById("passwordForm").reset();
+        }
+
+        function setMode(mode) {
+            const signingIn = mode === "sign-in";
+            signInTab.setAttribute("aria-selected", String(signingIn));
+            createTab.setAttribute("aria-selected", String(!signingIn));
+            signInForm.hidden = !signingIn;
+            createForm.hidden = signingIn;
+            clearMessage();
+        }
+
+        async function sendRequest(url, payload, method = "POST") {
+            const options = {
+                method,
+                credentials: "same-origin"
+            };
+            if (payload !== null) {
+                options.headers = { "Content-Type": "application/json" };
+                options.body = JSON.stringify(payload);
+            }
+
+            const response = await fetch(url, options);
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(data.message || "The request failed.");
+            }
+            return data;
+        }
+
+        function renderFavorites(favorites) {
+            const favoriteList = document.getElementById("favoriteList");
+            favoriteList.replaceChildren();
+
+            if (favorites.length === 0) {
+                const emptyItem = document.createElement("li");
+                emptyItem.className = "favorite-empty";
+                emptyItem.textContent = "No favorite conversions yet.";
+                favoriteList.append(emptyItem);
+                return;
+            }
+
+            for (const favorite of favorites) {
+                const item = document.createElement("li");
+                const label = document.createElement("span");
+                const removeButton = document.createElement("button");
+                label.textContent = favorite.label;
+                removeButton.className = "favorite-remove";
+                removeButton.type = "button";
+                removeButton.textContent = "Remove";
+                removeButton.addEventListener("click", async () => {
+                    try {
+                        const result = await sendRequest(`/api/favorites/${encodeURIComponent(favorite.id)}`, null, "DELETE");
+                        renderFavorites(result.favorites);
+                    } catch (error) {
+                        setMessage(error.message);
+                    }
+                });
+                item.append(label, removeButton);
+                favoriteList.append(item);
+            }
+        }
+
+        async function loadAccountData() {
+            const account = await sendRequest("/api/account", null, "GET");
+            sessionEmail.textContent = account.email;
+            renderFavorites(account.favorites);
+        }
+
+        signInTab.addEventListener("click", () => setMode("sign-in"));
+        createTab.addEventListener("click", () => setMode("create"));
+
+        signInForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            clearMessage();
+
+            const email = document.getElementById("signInEmail").value.trim().toLowerCase();
+            const password = document.getElementById("signInPassword").value;
+
+            try {
+                const account = await sendRequest("/api/login", { email, password });
+                showSignedIn(account);
+                await loadAccountData();
+                setMessage(account.message, "success");
+                signInForm.reset();
+            } catch (error) {
+                setMessage(error.message);
+            }
+        });
+
+        createForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            clearMessage();
+
+            const email = document.getElementById("createEmail").value.trim().toLowerCase();
+            const firstName = document.getElementById("createFirstName").value.trim();
+            const password = document.getElementById("createPassword").value;
+            const confirmation = document.getElementById("confirmPassword").value;
+
+            if (!firstName) {
+                setMessage("Enter your first name.");
+                return;
+            }
+
+            if (password !== confirmation) {
+                setMessage("The passwords do not match.");
+                return;
+            }
+
+            if (password.length < 10) {
+                setMessage("Use a password with at least 10 characters.");
+                return;
+            }
+
+            try {
+                const account = await sendRequest("/api/register", { firstName, email, password });
+                showSignedIn(account);
+                await loadAccountData();
+                setMessage(account.message, "success");
+                createForm.reset();
+            } catch (error) {
+                setMessage(error.message);
+            }
+        });
+
+        document.getElementById("emailForm").addEventListener("submit", async (event) => {
+            event.preventDefault();
+            clearMessage();
+            const currentPassword = document.getElementById("emailCurrentPassword").value;
+            const newEmail = document.getElementById("newEmail").value.trim().toLowerCase();
+
+            try {
+                const result = await sendRequest("/api/account/email", { currentPassword, newEmail }, "PATCH");
+                sessionEmail.textContent = result.email;
+                document.getElementById("emailForm").reset();
+                setMessage(result.message, "success");
+            } catch (error) {
+                setMessage(error.message);
+            }
+        });
+
+        document.getElementById("passwordForm").addEventListener("submit", async (event) => {
+            event.preventDefault();
+            clearMessage();
+            const currentPassword = document.getElementById("passwordCurrentPassword").value;
+            const newPassword = document.getElementById("newPassword").value;
+            const confirmation = document.getElementById("confirmNewPassword").value;
+
+            if (newPassword !== confirmation) {
+                setMessage("The new passwords do not match.");
+                return;
+            }
+
+            try {
+                const result = await sendRequest("/api/account/password", { currentPassword, newPassword }, "PATCH");
+                document.getElementById("passwordForm").reset();
+                setMessage(result.message, "success");
+            } catch (error) {
+                setMessage(error.message);
+            }
+        });
+
+        document.getElementById("favoriteForm").addEventListener("submit", async (event) => {
+            event.preventDefault();
+            clearMessage();
+            const conversionId = document.getElementById("favoriteConversion").value;
+
+            try {
+                const result = await sendRequest("/api/favorites", { conversionId });
+                renderFavorites(result.favorites);
+                setMessage(result.message, "success");
+            } catch (error) {
+                setMessage(error.message);
+            }
+        });
+
+        document.getElementById("signOutButton").addEventListener("click", async () => {
+            try {
+                await sendRequest("/api/logout", {});
+            } catch (error) {
+                setMessage(error.message);
+                return;
+            }
+
+            clearMessage();
+            showSignedOut();
+            setMode("sign-in");
+        });
+
+        async function restoreSession() {
+            try {
+                const account = await sendRequest("/api/account", null, "GET");
+                showSignedIn(account);
+                renderFavorites(account.favorites);
+            } catch {
+                showSignedOut();
+            }
+        }
+
+        restoreSession();
+    });
+</script>
+
+
+<body>
+
+<h1>Conversions.com</h1>
+
+<ul>
+    <li><a href="Conversions.html">Home</a></li>
+    <li><a href="Special.html">Special Conversions</a></li>
+    <li><a href="About.html">About</a></li>
+    <li><a id="accountNavLink" href="Accounts.html" aria-current="page">Account</a></li>
+    <li class="nav-logo"><img src="Codeck_Favicon.png" alt="Conversions.com logo"></li>
+</ul>
+
+<main class="account-page">
+    <section class="account-panel" aria-labelledby="accountHeading">
+        <header class="account-header">
+            <p>Conversions.com</p>
+            <h2 id="accountHeading">Your Codeck account</h2>
+        </header>
+
+        <section id="accountControls">
+            <nav class="auth-tabs" role="tablist" aria-label="Account access">
+                <button class="auth-tab" id="signInTab" type="button" role="tab" aria-selected="true" aria-controls="signInForm">Sign in</button>
+                <button class="auth-tab" id="createTab" type="button" role="tab" aria-selected="false" aria-controls="createForm">Create account</button>
+            </nav>
+
+            <form class="auth-form" id="signInForm" role="tabpanel" aria-labelledby="signInTab">
+                <label class="auth-field" for="signInEmail">Email
+                    <input id="signInEmail" name="email" type="email" autocomplete="username" required>
+                </label>
+                <label class="auth-field" for="signInPassword">Password
+                    <input id="signInPassword" name="password" type="password" autocomplete="current-password" required>
+                </label>
+                <button class="auth-submit" type="submit">Sign in</button>
+            </form>
+
+            <form class="auth-form" id="createForm" role="tabpanel" aria-labelledby="createTab" hidden>
+                <label class="auth-field" for="createFirstName">First name
+                    <input id="createFirstName" name="firstName" type="text" autocomplete="given-name" maxlength="60" required>
+                </label>
+                <label class="auth-field" for="createEmail">Email
+                    <input id="createEmail" name="email" type="email" autocomplete="email" required>
+                </label>
+                <label class="auth-field" for="createPassword">Password
+                    <input id="createPassword" name="password" type="password" autocomplete="new-password" minlength="10" required>
+                </label>
+                <label class="auth-field" for="confirmPassword">Confirm password
+                    <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="10" required>
+                </label>
+                <button class="auth-submit" type="submit">Create account</button>
+            </form>
+        </section>
+
+        <section class="account-session" id="accountSession" aria-live="polite" hidden>
+            <h3 id="sessionName">You’re signed in</h3>
+            <p id="sessionEmail"></p>
+            <button class="auth-submit" id="signOutButton" type="button">Sign out</button>
+        </section>
+
+        <section class="account-tools" id="accountTools" aria-label="Account settings and favorites" hidden>
+            <section aria-labelledby="emailHeading">
+                <h3 id="emailHeading">Change email</h3>
+                <form class="settings-form" id="emailForm">
+                    <label class="auth-field" for="newEmail">New email
+                        <input id="newEmail" name="newEmail" type="email" autocomplete="email" required>
+                    </label>
+                    <label class="auth-field" for="emailCurrentPassword">Current password
+                        <input id="emailCurrentPassword" name="currentPassword" type="password" autocomplete="current-password" required>
+                    </label>
+                    <button class="auth-submit" type="submit">Save email</button>
+                </form>
+            </section>
+
+            <section aria-labelledby="passwordHeading">
+                <h3 id="passwordHeading">Change password</h3>
+                <form class="settings-form" id="passwordForm">
+                    <label class="auth-field" for="passwordCurrentPassword">Current password
+                        <input id="passwordCurrentPassword" name="currentPassword" type="password" autocomplete="current-password" required>
+                    </label>
+                    <label class="auth-field" for="newPassword">New password
+                        <input id="newPassword" name="newPassword" type="password" autocomplete="new-password" minlength="10" maxlength="128" required>
+                    </label>
+                    <label class="auth-field" for="confirmNewPassword">Confirm new password
+                        <input id="confirmNewPassword" name="confirmNewPassword" type="password" autocomplete="new-password" minlength="10" maxlength="128" required>
+                    </label>
+                    <button class="auth-submit" type="submit">Save password</button>
+                </form>
+            </section>
+
+            <section aria-labelledby="favoritesHeading">
+                <h3 id="favoritesHeading">Favorite conversions</h3>
+                <form class="favorites-form" id="favoriteForm">
+                    <label class="auth-field" for="favoriteConversion">Conversion
+                        <select id="favoriteConversion" name="conversionId" required>
+                            <option value="inches-to-centimeters">Inches to centimeters</option>
+                            <option value="inches-to-yards">Inches to yards</option>
+                            <option value="inches-to-feet">Inches to feet</option>
+                            <option value="feet-to-inches">Feet to inches</option>
+                            <option value="feet-to-yards">Feet to yards</option>
+                            <option value="inches-to-meters">Inches to meters</option>
+                            <option value="yards-to-centimeters">Yards to centimeters</option>
+                            <option value="meters-to-feet">Meters to feet</option>
+                        </select>
+                    </label>
+                    <button class="auth-submit" type="submit">Add favorite</button>
+                </form>
+                <ol class="favorite-list" id="favoriteList" aria-live="polite"></ol>
+            </section>
+        </section>
+
+        <p class="auth-message" id="authMessage" role="status" aria-live="polite" hidden></p>
+    </section>
+</main>
+
+
+
+<p>Copyright © 2026 Cody Kniedler. All rights reserved.</p>
+
+<script src="account-nav.js"></script>
+</body>
+</html>
