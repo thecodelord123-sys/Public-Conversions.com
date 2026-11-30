@@ -28,10 +28,11 @@ if (!/Accounts\.html(?:$|[?#])/i.test(window.location.pathname)) {
         .site-search {
             position: relative;
             z-index: 900;
-            max-width: 720px;
+            max-width: 100%;
             margin: 18px 0 28px;
-            border: 0;
-            border-radius: 0;
+            border: 3px solid rgb(227, 224, 224);
+            border-radius: 360px;
+            transition: border-color rgb(22, 173, 255) 0.2s ease-in-out;
             padding: 0;
             background: transparent;
             box-shadow: none;

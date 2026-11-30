@@ -20,9 +20,9 @@
         .conversion-history {
             position: relative;
             z-index: 800;
-            max-width: 720px;
+            max-width: 100%;
             margin: 18px 0 28px;
-            border: 1px solid rgba(255, 255, 255, 0.55);
+            border: none;
             border-radius: 14px;
             padding: 16px;
             background: rgba(255, 255, 255, 0.18);
