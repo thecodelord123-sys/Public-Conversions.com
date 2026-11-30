@@ -15,7 +15,17 @@ const conversionCatalog = {
     "feet-to-yards": "Feet to yards",
     "inches-to-meters": "Inches to meters",
     "yards-to-centimeters": "Yards to centimeters",
-    "meters-to-feet": "Meters to feet"
+    "meters-to-feet": "Meters to feet",
+    "kilometers-to-miles": "Kilometers to miles",
+    "miles-to-kilometers": "Miles to kilometers",
+    "pounds-to-kilograms": "Pounds to kilograms",
+    "kilograms-to-pounds": "Kilograms to pounds",
+    "celsius-to-fahrenheit": "Celsius to Fahrenheit",
+    "fahrenheit-to-celsius": "Fahrenheit to Celsius",
+    "gallons-to-liters": "US gallons to liters",
+    "liters-to-gallons": "Liters to US gallons",
+    "mph-to-kph": "Miles per hour to kilometers per hour",
+    "kph-to-mph": "Kilometers per hour to miles per hour"
 };
 
 function readSessions() {

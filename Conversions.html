@@ -302,33 +302,93 @@
 
 <script>
     function Convert1() {
-    const x = parseFloat(document.getElementById("inputNumber").value);
-    const y = x * 2.54;
-    document.getElementById("result").innerHTML = y + " Centimeters";
+        const input = document.getElementById("inputNumber");
+        const x = parseFloat(input.value);
+        document.getElementById("result").innerHTML = input.value === "" || !Number.isFinite(x)
+            ? "Answer will appear here"
+            : (x * 2.54) + " Centimeters";
     }
 
     function Convert2() {
-        const x = parseFloat(document.getElementById("inputNumber2").value);
-        const y = x / 36;
-        document.getElementById("result2").innerHTML = y + " Yards";
+        const input = document.getElementById("inputNumber2");
+        const x = parseFloat(input.value);
+        document.getElementById("result2").innerHTML = input.value === "" || !Number.isFinite(x)
+            ? "Answer will appear here"
+            : (x / 36) + " Yards";
     }
 
     function Convert3() {
-        const x = parseFloat(document.getElementById("inputNumber3").value);
-        const y = x / 12;
-        document.getElementById("result3").innerHTML = y + " Feet";
+        const input = document.getElementById("inputNumber3");
+        const x = parseFloat(input.value);
+        document.getElementById("result3").innerHTML = input.value === "" || !Number.isFinite(x)
+            ? "Answer will appear here"
+            : (x / 12) + " Feet";
     }
 
     function Convert4() {
-        const x = parseFloat(document.getElementById("inputNumber4").value);
-        const y = x * 12;
-        document.getElementById("result4").innerHTML = y + " Inches";
+        const input = document.getElementById("inputNumber4");
+        const x = parseFloat(input.value);
+        document.getElementById("result4").innerHTML = input.value === "" || !Number.isFinite(x)
+            ? "Answer will appear here"
+            : (x * 12) + " Inches";
     }
 
     function Convert5() {
-        const x = parseFloat(document.getElementById("inputNumber5").value);
-        const y = x * 3;
-        document.getElementById("result5").innerHTML = y + " Feet";
+        const input = document.getElementById("inputNumber5");
+        const x = parseFloat(input.value);
+        document.getElementById("result5").innerHTML = input.value === "" || !Number.isFinite(x)
+            ? "Answer will appear here"
+            : (x * 3) + " Feet";
+    }
+
+    function Convert6() {
+        const x = parseFloat(document.getElementById("inputNumber6").value);
+        document.getElementById("result6").innerHTML = (x * 0.621371) + " Miles";
+    }
+
+    function Convert7() {
+        const x = parseFloat(document.getElementById("inputNumber7").value);
+        document.getElementById("result7").innerHTML = (x * 1.609344) + " Kilometers";
+    }
+
+    function Convert8() {
+        const x = parseFloat(document.getElementById("inputNumber8").value);
+        document.getElementById("result8").innerHTML = (x * 0.453592) + " Kilograms";
+    }
+
+    function Convert9() {
+        const x = parseFloat(document.getElementById("inputNumber9").value);
+        document.getElementById("result9").innerHTML = (x * 2.20462) + " Pounds";
+    }
+
+    function Convert10() {
+        const x = parseFloat(document.getElementById("inputNumber10").value);
+        document.getElementById("result10").innerHTML = ((x * 9 / 5) + 32) + " Degrees Fahrenheit";
+    }
+
+    function Convert11() {
+        const x = parseFloat(document.getElementById("inputNumber11").value);
+        document.getElementById("result11").innerHTML = ((x - 32) * 5 / 9) + " Degrees Celsius";
+    }
+
+    function Convert12() {
+        const x = parseFloat(document.getElementById("inputNumber12").value);
+        document.getElementById("result12").innerHTML = (x * 3.78541) + " Liters";
+    }
+
+    function Convert13() {
+        const x = parseFloat(document.getElementById("inputNumber13").value);
+        document.getElementById("result13").innerHTML = (x * 0.264172) + " US Gallons";
+    }
+
+    function Convert14() {
+        const x = parseFloat(document.getElementById("inputNumber14").value);
+        document.getElementById("result14").innerHTML = (x * 1.60934) + " Kilometers per hour";
+    }
+
+    function Convert15() {
+        const x = parseFloat(document.getElementById("inputNumber15").value);
+        document.getElementById("result15").innerHTML = (x * 0.621371) + " Miles per hour";
     }
 
     const unitInMeters = {
@@ -336,7 +396,18 @@
         centimeters: 0.01,
         yards: 0.9144,
         feet: 0.3048,
-        meters: 1
+        meters: 1,
+        kilometers: 1000,
+        miles: 1609.344,
+        kilograms: 1,
+        pounds: 0.45359237,
+        ounces: 0.028349523125,
+        liters: 1,
+        gallons: 3.785411784,
+        kph: 1,
+        mph: 1.609344,
+        celsius: 1,
+        fahrenheit: 1
     };
 
     const unitLabels = {
@@ -344,7 +415,18 @@
         centimeters: "Centimeters",
         yards: "Yards",
         feet: "Feet",
-        meters: "Meters"
+        meters: "Meters",
+        kilometers: "Kilometers",
+        miles: "Miles",
+        kilograms: "Kilograms",
+        pounds: "Pounds",
+        ounces: "Ounces",
+        liters: "Liters",
+        gallons: "US Gallons",
+        kph: "Kilometers per hour",
+        mph: "Miles per hour",
+        celsius: "Degrees Celsius",
+        fahrenheit: "Degrees Fahrenheit"
     };
 
     function createQuickConvertCard(favorite) {
@@ -425,7 +507,14 @@
                 return;
             }
 
-            const converted = value * unitInMeters[conversion.from] / unitInMeters[conversion.to];
+            let converted;
+            if (conversion.from === "celsius" && conversion.to === "fahrenheit") {
+                converted = (value * 9 / 5) + 32;
+            } else if (conversion.from === "fahrenheit" && conversion.to === "celsius") {
+                converted = (value - 32) * 5 / 9;
+            } else {
+                converted = value * unitInMeters[conversion.from] / unitInMeters[conversion.to];
+            }
             const formatted = new Intl.NumberFormat(undefined, { maximumSignificantDigits: 10 }).format(converted);
             result.textContent = `${formatted} ${unitLabels[conversion.to]}`;
             copyButton.disabled = false;
@@ -489,6 +578,27 @@
     }
 
     document.addEventListener("DOMContentLoaded", loadQuickConvertFavorites);
+
+    document.addEventListener("DOMContentLoaded", () => {
+        for (let number = 1; number <= 15; number++) {
+            const inputId = number === 1 ? "inputNumber" : `inputNumber${number}`;
+            const resultId = number === 1 ? "result" : `result${number}`;
+            const convert = window[`Convert${number}`];
+            const input = document.getElementById(inputId);
+
+            if (!input || typeof convert !== "function") {
+                continue;
+            }
+
+            input.addEventListener("input", () => {
+                if (input.value === "") {
+                    document.getElementById(resultId).textContent = "Answer will appear here";
+                    return;
+                }
+                convert();
+            });
+        }
+    });
 </script>
 
 
@@ -517,41 +627,97 @@
 <div>
 <label for="inputNumber">Convert Inches to Centimeters:</label>   
 <input type="number" id="inputNumber" placeholder="Enter inches"></input>
-<button type="button" id="convertButton" onclick="Convert1()">Convert to Centimeters</button>
 <h3 id="result">Answer will appear here</h3>
 </div>
 
 <div>
 <label for="inputNumber2">Convert inches to yards:</label>
 <input type="number" id="inputNumber2" placeholder="Enter inches"></input>
-<button type="button" id="convertButton2" onclick="Convert2()">Convert to Yards</button>
 <h3 id="result2">Answer will appear here</h3>
 </div>
 
 <div>
 <label for="inputNumber3">Convert inches to feet:</label>
 <input type="number" id="inputNumber3" placeholder="Enter inches"></input>
-<button type="button" id="convertButton3" onclick="Convert3()">Convert to Feet</button>
 <h3 id="result3">Answer will appear here</h3>
 </div>
 
 <div>
 <label for="inputNumber4">Convert feet to inches:</label>
 <input type="number" id="inputNumber4" placeholder="Enter feet"></input>
-<button type="button" id="convertButton4" onclick="Convert4()">Convert to Inches</button>
 <h3 id="result4">Answer will appear here</h3>
 </div>
 
 <div>
 <label for="inputNumber5">Convert yards to feet:</label>
 <input type="number" id="inputNumber5" placeholder="Enter yards"></input>
-<button type="button" id="convertButton5" onclick="Convert5()">Convert to Feet</button>
 <h3 id="result5">Answer will appear here</h3>
+</div>
+
+<div>
+<label for="inputNumber6">Convert kilometers to miles:</label>
+<input type="number" id="inputNumber6" placeholder="Enter kilometers"></input>
+<h3 id="result6">Answer will appear here</h3>
+</div>
+
+<div>
+<label for="inputNumber7">Convert miles to kilometers:</label>
+<input type="number" id="inputNumber7" placeholder="Enter miles"></input>
+<h3 id="result7">Answer will appear here</h3>
+</div>
+
+<div>
+<label for="inputNumber8">Convert pounds to kilograms:</label>
+<input type="number" id="inputNumber8" placeholder="Enter pounds"></input>
+<h3 id="result8">Answer will appear here</h3>
+</div>
+
+<div>
+<label for="inputNumber9">Convert kilograms to pounds:</label>
+<input type="number" id="inputNumber9" placeholder="Enter kilograms"></input>
+<h3 id="result9">Answer will appear here</h3>
+</div>
+
+<div>
+<label for="inputNumber10">Convert Celsius to Fahrenheit:</label>
+<input type="number" id="inputNumber10" placeholder="Enter degrees Celsius"></input>
+<h3 id="result10">Answer will appear here</h3>
+</div>
+
+<div>
+<label for="inputNumber11">Convert Fahrenheit to Celsius:</label>
+<input type="number" id="inputNumber11" placeholder="Enter degrees Fahrenheit"></input>
+<h3 id="result11">Answer will appear here</h3>
+</div>
+
+<div>
+<label for="inputNumber12">Convert US gallons to liters:</label>
+<input type="number" id="inputNumber12" placeholder="Enter US gallons"></input>
+<h3 id="result12">Answer will appear here</h3>
+</div>
+
+<div>
+<label for="inputNumber13">Convert liters to US gallons:</label>
+<input type="number" id="inputNumber13" placeholder="Enter liters"></input>
+<h3 id="result13">Answer will appear here</h3>
+</div>
+
+<div>
+<label for="inputNumber14">Convert miles per hour to kilometers per hour:</label>
+<input type="number" id="inputNumber14" placeholder="Enter mph"></input>
+<h3 id="result14">Answer will appear here</h3>
+</div>
+
+<div>
+<label for="inputNumber15">Convert kilometers per hour to miles per hour:</label>
+<input type="number" id="inputNumber15" placeholder="Enter km/h"></input>
+<h3 id="result15">Answer will appear here</h3>
 </div>
 </form>
 
 <p>Copyright © 2026 Cody Kniedler. All rights reserved.</p>
 
 <script src="account-nav.js"></script>
+<script src="conversion-history.js"></script>
 </body>
 </html>
