@@ -1,0 +1,2 @@
+Install Node.js and Cloudfared, then run node .\server.js and & $env:USERPROFILE\Downloads\cloudflared-windows-amd64.exe" tunnel --url http://localhost:3000 AND npm start
+If the url it gives you does not work, add /Conversions.html to the end of the url
