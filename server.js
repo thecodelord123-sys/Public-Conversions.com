@@ -7,8 +7,10 @@ const app = express();
 const port = process.env.PORT || 3000;
 const accountsFile = path.join(__dirname, "data", "accounts.json");
 const sessionsFile = path.join(__dirname, "data", "sessions.json");
+const maximumCustomConversions = 50;
 const conversionCatalog = {
     "inches-to-centimeters": "Inches to centimeters",
+    "meters-to-feet": "Meters to feet",
     "inches-to-yards": "Inches to yards",
     "inches-to-feet": "Inches to feet",
     "feet-to-inches": "Feet to inches",
@@ -92,6 +94,18 @@ function formatFavorites(account) {
     return (account.favorites || [])
         .filter((id) => Object.hasOwn(conversionCatalog, id))
         .map((id) => ({ id, label: conversionCatalog[id] }));
+}
+
+function formatCustomConversions(account) {
+    return (Array.isArray(account.customConversions) ? account.customConversions : [])
+        .filter((conversion) =>
+            conversion &&
+            typeof conversion.id === "string" &&
+            typeof conversion.fromUnit === "string" &&
+            typeof conversion.toUnit === "string" &&
+            Number.isFinite(conversion.factor) &&
+            conversion.factor > 0
+        );
 }
 
 function hashPassword(password, salt) {
@@ -185,7 +199,8 @@ app.post("/api/register", (request, response) => {
         firstName,
         email,
         passwordSalt,
-        passwordHash: hashPassword(password, passwordSalt)
+        passwordHash: hashPassword(password, passwordSalt),
+        customConversions: []
     };
 
     accounts.push(account);
@@ -233,7 +248,78 @@ app.get("/api/account", requireAccount, (request, response) => {
     return response.json({
         firstName: request.account.firstName,
         email: request.account.email,
-        favorites: formatFavorites(request.account)
+        favorites: formatFavorites(request.account),
+        customConversions: formatCustomConversions(request.account)
+    });
+});
+
+app.get("/api/custom-conversions", requireAccount, (request, response) => {
+    return response.json({ customConversions: formatCustomConversions(request.account) });
+});
+
+app.post("/api/custom-conversions", requireAccount, (request, response) => {
+    const fromUnit = String(request.body.fromUnit || "").trim();
+    const toUnit = String(request.body.toUnit || "").trim();
+    const factor = request.body.factor;
+
+    if (
+        fromUnit.length < 1 ||
+        fromUnit.length > 50 ||
+        toUnit.length < 1 ||
+        toUnit.length > 50 ||
+        fromUnit.toLowerCase() === toUnit.toLowerCase()
+    ) {
+        return response.status(400).json({
+            message: "Enter two different unit names, each no longer than 50 characters."
+        });
+    }
+    if (typeof factor !== "number" || !Number.isFinite(factor) || factor <= 0 || factor > 1e15) {
+        return response.status(400).json({
+            message: "The conversion rate must be a positive number no greater than 1e15."
+        });
+    }
+
+    const customConversions = formatCustomConversions(request.account);
+    if (customConversions.length >= maximumCustomConversions) {
+        return response.status(400).json({
+            message: `You can save up to ${maximumCustomConversions} custom conversions.`
+        });
+    }
+    if (customConversions.some((conversion) =>
+        conversion.fromUnit.toLowerCase() === fromUnit.toLowerCase() &&
+        conversion.toUnit.toLowerCase() === toUnit.toLowerCase()
+    )) {
+        return response.status(409).json({
+            message: "You already have a custom conversion with those units."
+        });
+    }
+
+    customConversions.unshift({
+        id: crypto.randomUUID(),
+        fromUnit,
+        toUnit,
+        factor
+    });
+    request.account.customConversions = customConversions;
+    saveAccounts(request.accounts);
+    return response.status(201).json({
+        message: "Custom conversion added.",
+        customConversions
+    });
+});
+
+app.delete("/api/custom-conversions/:conversionId", requireAccount, (request, response) => {
+    const customConversions = formatCustomConversions(request.account);
+    const remainingConversions = customConversions.filter((conversion) => conversion.id !== request.params.conversionId);
+    if (remainingConversions.length === customConversions.length) {
+        return response.status(404).json({ message: "That custom conversion was not found." });
+    }
+
+    request.account.customConversions = remainingConversions;
+    saveAccounts(request.accounts);
+    return response.json({
+        message: "Custom conversion removed.",
+        customConversions: remainingConversions
     });
 });
 

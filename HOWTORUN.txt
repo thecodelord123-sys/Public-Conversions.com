@@ -1,2 +1,9 @@
-Install Node.js and Cloudfared, then run node .\server.js and & $env:USERPROFILE\Downloads\cloudflared-windows-amd64.exe" tunnel --url http://localhost:3000 AND npm start
-If the url it gives you does not work, add /Conversions.html to the end of the url
+Install Node.js and Cloudflared.
+
+In PowerShell, go to the project folder and start the site:
+    npm start
+
+In a second PowerShell window, start the temporary public tunnel:
+    & "$env:USERPROFILE\Downloads\cloudflared-windows-amd64.exe" tunnel --url http://localhost:3000
+
+Open the public URL with /Conversions.html at the end. Keep both windows open while the site is in use. Press Ctrl+C in the tunnel window to stop public access.

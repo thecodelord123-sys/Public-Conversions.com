@@ -43,19 +43,52 @@ if (!/Accounts\.html(?:$|[?#])/i.test(window.location.pathname)) {
             display: flex;
             align-items: center;
             gap: 8px;
+            position: relative;
         }
 
         .site-search-input {
             width: 100%;
             box-sizing: border-box;
             margin: 0;
-            padding: 12px 16px;
+            padding: 12px 48px 12px 16px;
             border: 1px solid rgba(31, 46, 71, 0.35);
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.78);
             box-shadow: 0 8px 20px rgba(40, 50, 70, 0.12);
             color: #17283b;
             font: inherit;
+        }
+
+        .site-search-submit {
+            position: absolute;
+            right: 8px;
+            display: grid;
+            width: 34px;
+            height: 34px;
+            margin: 0;
+            border: 0;
+            border-radius: 50%;
+            padding: 8px;
+            place-items: center;
+            background: rgba(22, 173, 255, 0.12);
+            color: #167fc1;
+            cursor: pointer;
+        }
+
+        .site-search-submit:hover,
+        .site-search-submit:focus-visible {
+            background: rgba(22, 173, 255, 0.22);
+            outline: 2px solid rgba(22, 173, 255, 0.55);
+            outline-offset: 1px;
+        }
+
+        .site-search-submit svg {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
         }
 
         .site-search-results {
@@ -158,13 +191,24 @@ if (!/Accounts\.html(?:$|[?#])/i.test(window.location.pathname)) {
         input.setAttribute("aria-expanded", "false");
         input.autocomplete = "off";
 
+        const submit = document.createElement("button");
+        submit.className = "site-search-submit";
+        submit.type = "submit";
+        submit.setAttribute("aria-label", "Search");
+        submit.innerHTML = `
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="6"></circle>
+                <path d="M16 16l4 4"></path>
+            </svg>
+        `;
+
         const results = document.createElement("div");
         results.className = "site-search-results";
         results.id = "siteSearchResults";
         results.setAttribute("role", "listbox");
         results.setAttribute("aria-expanded", "false");
 
-        form.append(input);
+        form.append(input, submit);
         search.append(form, results);
         heading.insertAdjacentElement("afterend", search);
 

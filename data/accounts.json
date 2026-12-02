@@ -8,6 +8,14 @@
       "inches-to-centimeters",
       "meters-to-feet",
       "kph-to-mph"
+    ],
+    "customConversions": [
+      {
+        "id": "87fea779-0ded-4d1c-ab08-dbc0bd88cebf",
+        "fromUnit": "Meters",
+        "toUnit": "Feet",
+        "factor": 3
+      }
     ]
   },
   {
@@ -20,5 +28,11 @@
       "inches-to-meters",
       "yards-to-centimeters"
     ]
+  },
+  {
+    "firstName": "67",
+    "email": "676767@gmail.com",
+    "passwordSalt": "lqTVBSwXXsvwCe4eApMpcw==",
+    "passwordHash": "SNROoImI8BpJ7RTpTXiVHdvMSYBRlaBJQZf9OdGLZRWmGlTsUGjREuyL1vZxI7aEFqHj/Jt8kwHbyV7uMb8bhQ=="
   }
 ]

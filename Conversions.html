@@ -390,6 +390,11 @@
         document.getElementById("result15").innerHTML = (x * 0.621371) + " Miles per hour";
     }
 
+    function Convert16() {
+        const x = parseFloat(document.getElementById("inputNumber16").value);
+        document.getElementById("result16").innerHTML = (x * 3.28084) + " Feet";
+    }
+
     const unitInMeters = {
         inches: 0.0254,
         centimeters: 0.01,
@@ -654,6 +659,12 @@
 </div>
 
 <div>
+<label for="inputNumber16">Convert meters to feet:</label>
+<input type="number" id="inputNumber16" placeholder="Enter meters"></input>
+<h3 id="result16">Answer will appear here</h3>
+</div>
+
+<div>
 <label for="inputNumber6">Convert kilometers to miles:</label>
 <input type="number" id="inputNumber6" placeholder="Enter kilometers"></input>
 <h3 id="result6">Answer will appear here</h3>
@@ -714,9 +725,12 @@
 </div>
 </form>
 
+<div id="customConversionsContainer"></div>
+
 <p>Copyright © 2026 Cody Kniedler. All rights reserved.</p>
 
 <script src="account-nav.js"></script>
 <script src="conversion-history.js"></script>
+<script src="custom-conversions.js"></script>
 </body>
 </html>
